@@ -1,0 +1,146 @@
+# OpenMetadata 2.1.0 — Governance Setup
+
+**Project:** Enterprise Energy Data Platform  
+**Implementation checkpoint:** December 28, 2026  
+**Status:** Initial governance configuration completed for `staging.meter_readings`
+
+## 1. Purpose and scope
+
+This guide records the working steps used to configure initial data governance in OpenMetadata 2.1.0 for the project's PostgreSQL database, `energy_platform`.
+
+The work adds a metadata catalogue and governance context without changing PostgreSQL table structures, records, or existing ingestion pipelines.
+
+## 2. Initial catalogue
+
+The OpenMetadata database service is named `Enterprise_Energy_Platform`. Metadata ingestion discovered:
+
+| Asset type | Count |
+|---|---:|
+| Database | 1 |
+| Schemas | 3 |
+| Tables | 6 |
+| Columns | 40 |
+
+Discovered tables:
+
+- `staging.assets`
+- `staging.customers`
+- `staging.meter_readings`
+- `staging.weather_observations`
+- `audit.ingestion_runs`
+- `audit.pipeline_watermarks`
+
+The `public` schema was discovered but contained no tables.
+
+Metadata and Lineage ingestion succeeded. Usage ingestion did not complete because the PostgreSQL connection test reported that query-history access was unavailable. Usage ingestion is deferred; broad database privileges were not added to address this optional capability.
+
+## 3. Working navigation in this installation
+
+The following paths were confirmed in the installed OpenMetadata 2.1.0 interface:
+
+| Task | Navigation |
+|---|---|
+| Open domains | Data Marketplace → Domains |
+| Manage classifications | Govern → Classification |
+| Manage teams and users | Settings → Members → Teams |
+
+The interface did not expose the older Governance → Domains navigation path or a Classic Mode switch.
+
+## 4. Create the Metering domain
+
+A domain named `Metering` was created through **Data Marketplace → Domains**.
+
+Description:
+
+> Business domain responsible for electricity metering data, including meter readings, consumption measurements, voltage, power factor, and related source-system information.
+
+The domain was opened successfully and subsequently assigned an owner.
+
+## 5. Configure an owner team
+
+Under **Settings → Members → Teams**, the following teams were created:
+
+| Team | Type | Purpose |
+|---|---|---|
+| `Metering Operations` | Department | Operational organizational unit |
+| `Metering Data Group` | Group | Operational group used for asset ownership |
+
+The existing OpenMetadata `admin` user was added as a member of `Metering Data Group`.
+
+In this installation, the empty Department team did not appear in the Owner selector. The Group became selectable after it was created and populated with the existing administrator account. The Add Team form did not expose a Parent Team field, so the Group remains standalone.
+
+The `Metering` domain owner was set to `Metering Data Group`.
+
+## 6. Create a data-sensitivity classification
+
+Under **Govern → Classification**, the installation already contained system classifications including Certification, KnowledgeCenter, PersonalData, PII, and Tier. These were left unchanged.
+
+A separate custom classification was created:
+
+| Field | Value |
+|---|---|
+| Name | `DataSensitivity` |
+| Display name | `Data Sensitivity` |
+| Description | Information security classification defining the sensitivity and handling requirements of enterprise data assets |
+| Mutually Exclusive | Yes |
+
+A tag was then created under this classification:
+
+| Field | Value |
+|---|---|
+| Name | `Confidential` |
+| Display name | `Confidential` |
+| Description | Non-public enterprise data requiring controlled access and protection against unauthorized disclosure |
+
+The asset tag selector displayed the tag as `Confidential`, without necessarily showing the parent classification name. The assignment was verified in the table's **Tags** section.
+
+### Important distinction
+
+- **DataSensitivity → Confidential** is the custom information-sensitivity tag.
+- **Certification** is a separate classification used for certification/reliability labels such as Bronze, Silver, and Gold.
+- **Tier** is a separate asset classification.
+- The Certification field on the table was left unset.
+
+The existing system classifications were not repurposed.
+
+## 7. Govern the first table
+
+The first governed asset was:
+
+`energy_platform.staging.meter_readings`
+
+The following metadata was assigned:
+
+| Attribute | Value |
+|---|---|
+| Domain | Metering |
+| Owner | Metering Data Group |
+| Tier | Tier 1 |
+| Tag | Confidential |
+| Tag classification | DataSensitivity |
+| Certification | Unset |
+
+The table description and column descriptions were also editable in OpenMetadata. Existing descriptions were preserved.
+
+## 8. Implementation lessons
+
+1. Use the navigation labels present in the installed 2.1.0 interface rather than assuming older documentation paths.
+2. Create domains, teams, classifications, and tags before assigning them to assets.
+3. In this installation, a populated Group team was selectable as an Owner; the empty Department team was not.
+4. Do not confuse Certification tags (Bronze/Silver/Gold) with data sensitivity.
+5. The tag selector may display only the tag name. Verify the tag under the intended classification and in the asset's Tags section.
+6. Leave the separate Certification field unset unless the asset has actually been certified under the project's certification policy.
+7. Do not grant broad PostgreSQL privileges solely to enable query-history ingestion.
+8. Preserve the existing database schema, data, and ingestion pipelines.
+
+## 9. Next steps
+
+Apply governance to the remaining assets only after reviewing their purpose and contents:
+
+- `staging.customers`
+- `staging.assets`
+- `staging.weather_observations`
+- `audit.ingestion_runs`
+- `audit.pipeline_watermarks`
+
+Do not automatically reuse the Metering domain, Tier 1, or Confidential tag for every table. Select domain, owner, tier, and sensitivity according to each asset's business purpose and data content.
