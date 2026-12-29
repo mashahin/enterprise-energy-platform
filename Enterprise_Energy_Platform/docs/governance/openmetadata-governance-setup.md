@@ -1,8 +1,8 @@
 # OpenMetadata 2.1.0 — Governance Setup
 
 **Project:** Enterprise Energy Data Platform  
-**Implementation checkpoint:** December 28, 2026  
-**Status:** Initial governance configuration completed for `staging.meter_readings`
+**Implementation checkpoint:** December 29, 2026  
+**Status:** Initial governance configured for the active customer and meter-reading staging tables; two additional staging tables documented as planned assets.
 
 ## 1. Purpose and scope
 
@@ -23,10 +23,10 @@ The OpenMetadata database service is named `Enterprise_Energy_Platform`. Metadat
 
 Discovered tables:
 
-- `staging.assets`
-- `staging.customers`
-- `staging.meter_readings`
-- `staging.weather_observations`
+- `staging.assets` — currently unused and empty; reserved for future development.
+- `staging.customers` — active staging table.
+- `staging.meter_readings` — active staging table.
+- `staging.weather_observations` — currently unused and empty; reserved for future development.
 - `audit.ingestion_runs`
 - `audit.pipeline_watermarks`
 
@@ -99,17 +99,15 @@ The asset tag selector displayed the tag as `Confidential`, without necessarily 
 - **DataSensitivity → Confidential** is the custom information-sensitivity tag.
 - **Certification** is a separate classification used for certification/reliability labels such as Bronze, Silver, and Gold.
 - **Tier** is a separate asset classification.
-- The Certification field on the table was left unset.
+- The Certification field on the governed tables was left unset.
 
 The existing system classifications were not repurposed.
 
-## 7. Govern the first table
+## 7. Governance of active staging tables
 
-The first governed asset was:
+### staging.meter_readings
 
-`energy_platform.staging.meter_readings`
-
-The following metadata was assigned:
+The following metadata was assigned to `energy_platform.staging.meter_readings`:
 
 | Attribute | Value |
 |---|---|
@@ -120,9 +118,35 @@ The following metadata was assigned:
 | Tag classification | DataSensitivity |
 | Certification | Unset |
 
-The table description and column descriptions were also editable in OpenMetadata. Existing descriptions were preserved.
+The table description and column descriptions were also entered in OpenMetadata.
 
-## 8. Evidence screenshots
+### staging.customers
+
+The following metadata was assigned to `energy_platform.staging.customers`:
+
+| Attribute | Value |
+|---|---|
+| Domain | Metering |
+| Owner | Metering Data Group |
+| Tier | Tier 1 |
+| Tag | Confidential |
+| Tag classification | DataSensitivity |
+| Certification | Unset |
+
+The table description and all five column descriptions were entered. The `service_location` field was confirmed by the project owner not to contain actual customer or service addresses; its description explicitly identifies it as a generalized location identifier. Sensitivity assignments should continue to be reviewed against actual data content and organizational policy.
+
+## 8. Planned staging tables
+
+The following tables are present in the catalogue but are currently unused, empty, and reserved for future development:
+
+| Table | Intended structure | Current treatment |
+|---|---|---|
+| `staging.assets` | Asset identifier, asset type, facility association, source system, and ingestion timestamp | Intended-purpose table and column descriptions entered; domain, owner, tier, and sensitivity assignments deferred |
+| `staging.weather_observations` | Station identifier, observation timestamp, temperature, precipitation, source system, and ingestion timestamp | Intended-purpose table and column descriptions entered; domain, owner, tier, and sensitivity assignments deferred |
+
+Descriptions for these tables document planned design intent, not observed or validated business data. Governance assignments should be reconsidered when the corresponding ingestion pipelines are developed and the actual data contents and ownership are known.
+
+## 9. Evidence screenshots
 
 Screenshots captured from the OpenMetadata interface are stored in [`docs/screenshots/`](../screenshots/):
 
@@ -131,7 +155,7 @@ Screenshots captured from the OpenMetadata interface are stored in [`docs/screen
 - [Metadata ingestion results](../screenshots/Metadata%20ingestion%20results.png)
 - [PostgreSQL database service](../screenshots/PostgreSQL%20database%20service.png)
 
-## 9. Implementation lessons
+## 10. Implementation lessons
 
 1. Use the navigation labels present in the installed 2.1.0 interface rather than assuming older documentation paths.
 2. Create domains, teams, classifications, and tags before assigning them to assets.
@@ -140,16 +164,14 @@ Screenshots captured from the OpenMetadata interface are stored in [`docs/screen
 5. The tag selector may display only the tag name. Verify the tag under the intended classification and in the asset's Tags section.
 6. Leave the separate Certification field unset unless the asset has actually been certified under the project's certification policy.
 7. Do not grant broad PostgreSQL privileges solely to enable query-history ingestion.
-8. Preserve the existing database schema, data, and ingestion pipelines.
+8. Do not apply governance assignments to planned tables solely because similar active tables have those assignments.
+9. Preserve the existing database schema, data, and ingestion pipelines.
 
-## 10. Next steps
+## 11. Next steps
 
-Apply governance to the remaining assets only after reviewing their purpose and contents:
+Review the two audit tables before assigning governance metadata:
 
-- `staging.customers`
-- `staging.assets`
-- `staging.weather_observations`
 - `audit.ingestion_runs`
 - `audit.pipeline_watermarks`
 
-Do not automatically reuse the Metering domain, Tier 1, or Confidential tag for every table. Select domain, owner, tier, and sensitivity according to each asset's business purpose and data content.
+Revisit `staging.assets` and `staging.weather_observations` when their ingestion pipelines are developed and their actual data contents and ownership are known.
