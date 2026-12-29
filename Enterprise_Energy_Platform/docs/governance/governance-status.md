@@ -44,7 +44,7 @@
 - [ ] Usage ingestion — deferred because query-history access was unavailable in the connection capability test.
 - [ ] Governance metadata for the other five tables.
 - [ ] Review and completion of remaining table and column descriptions.
-- [ ] Screenshots for the public project documentation.
+- [x] OpenMetadata screenshots captured and committed under `docs/screenshots/`.
 - [ ] Validation of the final governance assignments across all six tables.
 
 ## Governance configuration for staging.meter_readings
@@ -57,6 +57,15 @@
 | Sensitivity tag | Confidential |
 | Tag classification | DataSensitivity |
 | Certification | Unset |
+
+## Evidence screenshots
+
+The following screenshots document the running service, successful metadata ingestion, domain configuration, and table-level governance:
+
+- [PostgreSQL database service](../screenshots/PostgreSQL%20database%20service.png)
+- [Metadata ingestion results](../screenshots/Metadata%20ingestion%20results.png)
+- [Metering domain](../screenshots/Metering%20domain.png)
+- [Meter readings governance](../screenshots/Meter%20readings%20governance.png)
 
 ## Next work
 
