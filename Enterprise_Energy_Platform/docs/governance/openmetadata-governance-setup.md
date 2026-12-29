@@ -122,7 +122,16 @@ The following metadata was assigned:
 
 The table description and column descriptions were also editable in OpenMetadata. Existing descriptions were preserved.
 
-## 8. Implementation lessons
+## 8. Evidence screenshots
+
+Screenshots captured from the OpenMetadata interface are stored in [`docs/screenshots/`](../screenshots/):
+
+- [Metering domain](../screenshots/Metering%20domain.png)
+- [Meter readings governance](../screenshots/Meter%20readings%20governance.png)
+- [Metadata ingestion results](../screenshots/Metadata%20ingestion%20results.png)
+- [PostgreSQL database service](../screenshots/PostgreSQL%20database%20service.png)
+
+## 9. Implementation lessons
 
 1. Use the navigation labels present in the installed 2.1.0 interface rather than assuming older documentation paths.
 2. Create domains, teams, classifications, and tags before assigning them to assets.
@@ -133,7 +142,7 @@ The table description and column descriptions were also editable in OpenMetadata
 7. Do not grant broad PostgreSQL privileges solely to enable query-history ingestion.
 8. Preserve the existing database schema, data, and ingestion pipelines.
 
-## 9. Next steps
+## 10. Next steps
 
 Apply governance to the remaining assets only after reviewing their purpose and contents:
 
