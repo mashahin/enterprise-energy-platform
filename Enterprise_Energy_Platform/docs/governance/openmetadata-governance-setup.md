@@ -2,7 +2,7 @@
 
 **Project:** Enterprise Energy Data Platform  
 **Implementation checkpoint:** December 29, 2026  
-**Status:** Initial governance configured for the active customer and meter-reading staging tables; two additional staging tables documented as planned assets.
+**Status:** Initial governance configured for all four active tables; two additional staging tables documented as planned assets.
 
 ## 1. Purpose and scope
 
@@ -135,7 +135,39 @@ The following metadata was assigned to `energy_platform.staging.customers`:
 
 The table description and all five column descriptions were entered. The `service_location` field was confirmed by the project owner not to contain actual customer or service addresses; its description explicitly identifies it as a generalized location identifier. Sensitivity assignments should continue to be reviewed against actual data content and organizational policy.
 
-## 8. Planned staging tables
+## 8. Governance of audit tables
+
+The two audit tables are assigned to the **Data Platform Operations** domain and owned by **Data Platform Operations Group**. This reflects the group's responsibility for platform operations, ingestion execution records, and processing checkpoints.
+
+### audit.ingestion_runs
+
+| Attribute | Value |
+|---|---|
+| Domain | Data Platform Operations |
+| Owner | Data Platform Operations Group |
+| Tier | Unassigned |
+| Tag | Confidential |
+| Tag classification | DataSensitivity |
+| Certification | Unset |
+
+The table and column descriptions were entered. The `details` examples reviewed contained ingestion counts, overlap-window configuration, and watermark timestamps. No customer identifiers or credentials were observed in the sampled values. Confidential was selected because the records expose non-public pipeline execution behaviour and operational timing.
+
+### audit.pipeline_watermarks
+
+| Attribute | Value |
+|---|---|
+| Domain | Data Platform Operations |
+| Owner | Data Platform Operations Group |
+| Tier | Unassigned |
+| Tag | Confidential |
+| Tag classification | DataSensitivity |
+| Certification | Unset |
+
+The table and all five column descriptions were entered. Confidential was selected because watermark records expose internal processing checkpoints and pipeline state.
+
+The same group owns the Data Platform Operations domain and both audit tables. Domain ownership expresses accountability for the domain; asset ownership identifies the team responsible for the individual data assets.
+
+## 9. Planned staging tables
 
 The following tables are present in the catalogue but are currently unused, empty, and reserved for future development:
 
@@ -146,16 +178,19 @@ The following tables are present in the catalogue but are currently unused, empt
 
 Descriptions for these tables document planned design intent, not observed or validated business data. Governance assignments should be reconsidered when the corresponding ingestion pipelines are developed and the actual data contents and ownership are known.
 
-## 9. Evidence screenshots
+## 10. Evidence screenshots
 
 Screenshots captured from the OpenMetadata interface are stored in [`docs/screenshots/`](../screenshots/):
 
 - [Metering domain](../screenshots/Metering%20domain.png)
 - [Meter readings governance](../screenshots/Meter%20readings%20governance.png)
+- [Customers table governance](../screenshots/Customers%20table%20governance.png)
+- [Ingestion runs governance](../screenshots/Ingestion%20runs%20governance.png)
+- [Pipeline watermarks governance](../screenshots/Pipeline%20watermarks%20governance.png)
 - [Metadata ingestion results](../screenshots/Metadata%20ingestion%20results.png)
 - [PostgreSQL database service](../screenshots/PostgreSQL%20database%20service.png)
 
-## 10. Implementation lessons
+## 11. Implementation lessons
 
 1. Use the navigation labels present in the installed 2.1.0 interface rather than assuming older documentation paths.
 2. Create domains, teams, classifications, and tags before assigning them to assets.
@@ -167,11 +202,6 @@ Screenshots captured from the OpenMetadata interface are stored in [`docs/screen
 8. Do not apply governance assignments to planned tables solely because similar active tables have those assignments.
 9. Preserve the existing database schema, data, and ingestion pipelines.
 
-## 11. Next steps
+## 12. Next steps
 
-Review the two audit tables before assigning governance metadata:
-
-- `audit.ingestion_runs`
-- `audit.pipeline_watermarks`
-
-Revisit `staging.assets` and `staging.weather_observations` when their ingestion pipelines are developed and their actual data contents and ownership are known.
+Initial governance is complete for the four active tables. Revisit `staging.assets` and `staging.weather_observations` when their ingestion pipelines are developed and their actual data contents and ownership are known.
