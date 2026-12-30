@@ -79,7 +79,16 @@ The initial metadata discovery returned:
 
 Metadata and Lineage ingestion succeeded. Usage ingestion failed because query-history access was unavailable to the configured database account. Usage ingestion is deferred; no broad privileges were granted to work around this limitation.
 
-## 5. Security and operational considerations
+## 5. Evidence screenshots
+
+The repository includes screenshots of the registered PostgreSQL database service and the initial metadata/governance configuration:
+
+- [PostgreSQL database service](../screenshots/PostgreSQL%20database%20service.png)
+- [Metadata ingestion results](../screenshots/Metadata%20ingestion%20results.png)
+- [Metering domain](../screenshots/Metering%20domain.png)
+- [Meter readings governance](../screenshots/Meter%20readings%20governance.png)
+
+## 6. Security and operational considerations
 
 - Keep database credentials and administrator passwords outside source control.
 - Do not publish local `.env` files, database dumps, Docker volumes, or PostgreSQL data directories.
@@ -88,7 +97,7 @@ Metadata and Lineage ingestion succeeded. Usage ingestion failed because query-h
 - Review connector permissions before enabling optional usage or query-history collection.
 - Do not expose the local OpenMetadata instance publicly without appropriate authentication, network controls, TLS, and operational hardening.
 
-## 6. Scope and limitations
+## 7. Scope and limitations
 
 This is a local development and portfolio implementation. It demonstrates metadata discovery and initial governance configuration; it is not a production deployment blueprint.
 
