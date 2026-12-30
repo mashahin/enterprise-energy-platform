@@ -21,8 +21,8 @@
 | staging | customers | Active | Initial governance configured |
 | staging | meter_readings | Active | Initial governance configured |
 | staging | weather_observations | Planned; currently unused and empty | Purpose and column descriptions entered; governance assignments deferred |
-| audit | ingestion_runs | Existing audit table; review pending | Pending |
-| audit | pipeline_watermarks | Existing audit table; review pending | Pending |
+| audit | ingestion_runs | Active audit table | Governance configured: Data Platform Operations domain, Data Platform Operations Group owner, Confidential tag |
+| audit | pipeline_watermarks | Active audit table | Governance configured: Data Platform Operations domain, Data Platform Operations Group owner, Confidential tag |
 
 The assets and weather-observations tables are reserved for future development. Their descriptions in OpenMetadata document intended schema purpose, not verified or currently populated business data.
 
@@ -46,12 +46,35 @@ The assets and weather-observations tables are reserved for future development. 
 ## Deferred or not yet completed
 
 - [ ] Usage ingestion — deferred because query-history access was unavailable in the connection capability test.
-- [ ] Governance metadata review for `audit.ingestion_runs` and `audit.pipeline_watermarks`.
+- [x] `audit.ingestion_runs` and `audit.pipeline_watermarks` assigned to the Data Platform Operations domain and Data Platform Operations Group; both tagged Confidential.
 - [ ] Decide whether the planned assets and weather-observations tables need domain, owner, tier, or sensitivity assignments when they are activated.
-- [ ] Validation of the final governance assignments across all six tables.
-- [x] OpenMetadata screenshots captured and committed under `docs/screenshots/` for the evidence currently listed below.
+- [x] Initial governance assignments completed for the four active tables; planned empty staging tables remain intentionally unassigned.
+- [x] OpenMetadata screenshots captured for the service, ingestion results, domain configuration, and governed tables.
 
 ## Governance configuration
+
+### audit.ingestion_runs
+
+| Attribute | Current value |
+|---|---|
+| Domain | Data Platform Operations |
+| Owner | Data Platform Operations Group |
+| Tier | Unassigned |
+| Sensitivity tag | Confidential |
+| Tag classification | DataSensitivity |
+| Certification | Unset |
+
+### audit.pipeline_watermarks
+
+| Attribute | Current value |
+|---|---|
+| Domain | Data Platform Operations |
+| Owner | Data Platform Operations Group |
+| Tier | Unassigned |
+| Sensitivity tag | Confidential |
+| Tag classification | DataSensitivity |
+| Certification | Unset |
+
 
 ### staging.meter_readings
 
@@ -90,9 +113,12 @@ The following screenshots document the running service, successful metadata inge
 - [Metadata ingestion results](../screenshots/Metadata%20ingestion%20results.png)
 - [Metering domain](../screenshots/Metering%20domain.png)
 - [Meter readings governance](../screenshots/Meter%20readings%20governance.png)
+- [Customers table governance](../screenshots/Customers%20table%20governance.png)
+- [Ingestion runs governance](../screenshots/Ingestion%20runs%20governance.png)
+- [Pipeline watermarks governance](../screenshots/Pipeline%20watermarks%20governance.png)
 
 ## Next work
 
-Review the two audit tables before assigning governance metadata. Revisit the planned assets and weather-observations tables when their ingestion pipelines and actual data contents are defined. Avoid blanket assignments. Preserve the existing PostgreSQL schema, records, and ingestion pipelines.
+Initial governance is configured for all four active tables. Revisit the planned assets and weather-observations tables when their ingestion pipelines and actual data contents are defined. Validate assignments against organizational policy as the platform evolves. Preserve the existing PostgreSQL schema, records, and ingestion pipelines.
 
 See [OpenMetadata Governance Setup](openmetadata-governance-setup.md) for the implementation procedure.
