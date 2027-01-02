@@ -243,6 +243,17 @@ This provides record-level source traceability for the meter-reading dataset.
 
 It should not be confused with full enterprise data lineage. Transformation-level, column-level, and reporting-level lineage have not yet been implemented.
 
+## OpenMetadata deployment and governance
+
+The project also includes a local OpenMetadata 2.1.0 deployment for metadata discovery and foundational governance. OpenMetadata runs in Docker Compose alongside (not in place of) the host PostgreSQL database.
+
+- [OpenMetadata Docker Deployment](docs/deployment/openmetadata-docker-deployment.md) — Compose services, networking, persistent storage, startup, and security considerations.
+- [OpenMetadata Integration Architecture](docs/architecture/openmetadata-integration.md) — connection architecture, ingestion scope, and current integration results.
+- [OpenMetadata Governance Setup](docs/governance/openmetadata-governance-setup.md) — governance configuration procedure.
+- [Governance Status](docs/governance/governance-status.md) — current table-level governance status and outstanding work.
+
+The deployment is a local development/portfolio implementation, not a production-ready service. The OpenMetadata Compose deployment has its own configuration scope; the Python project's `.env` file is not automatically loaded by the separate Compose project.
+
 ## 7. Repository structure
 
 The main project implementation is contained in the `Enterprise_Energy_Platform/` directory.
