@@ -41,6 +41,8 @@ The OpenMetadata ingestion service connects to the host PostgreSQL instance usin
 
 The metadata database used internally by OpenMetadata is separate from the project's `energy_platform` database. Its PostgreSQL service port is not published on the Windows host, avoiding a host-port conflict.
 
+The Docker Compose deployment, its five services, startup dependencies, published ports, persistent storage, and environment-file boundary are documented in [OpenMetadata Docker Deployment](../deployment/openmetadata-docker-deployment.md).
+
 ## 3. Database connection
 
 The OpenMetadata database service was configured with:
@@ -68,16 +70,18 @@ The ingestion workflow included:
 - Table ingestion: all tables.
 - Stored procedures: excluded.
 
-The initial metadata discovery returned:
+The database contains the two project schemas `staging` and `audit`, as well as PostgreSQL's standard `public` schema. The six project tables (40 columns) are distributed across `staging` and `audit`; the `public` schema contains no project tables. The current OpenMetadata Explorer view displays the two project schemas. An earlier discovery result counted three schemas, including `public`.
 
-| Asset type | Count |
+| Project asset | Count |
 |---|---:|
 | Database | 1 |
-| Schemas | 3 |
-| Tables | 6 |
+| Project schemas | 2 (`staging`, `audit`) |
+| Project tables | 6 |
 | Columns | 40 |
+| Active tables | 4 |
+| Reserved, currently empty tables | 2 |
 
-Metadata and Lineage ingestion succeeded. Usage ingestion failed because query-history access was unavailable to the configured database account. Usage ingestion is deferred; no broad privileges were granted to work around this limitation.
+Metadata and Lineage ingestion succeeded. The optional Usage Agent failed because the `pg_stat_statements` relation required by its query was not available in the source PostgreSQL instance. This prevented usage/query-history collection; it did not invalidate the successful metadata discovery and lineage ingestion. Usage ingestion is deferred, and database privileges or server configuration were not broadened solely to enable it.
 
 ## 5. Evidence screenshots
 
@@ -103,7 +107,7 @@ This is a local development and portfolio implementation. It demonstrates metada
 
 The current catalogue contains metadata for the existing PostgreSQL database. It does not yet demonstrate complete end-to-end lineage across every ingestion transformation, report, or downstream data product.
 
-The next governance step is to extend domain, ownership, tier, and sensitivity assignments to the remaining five tables after reviewing their business meaning and data contents.
+The current governance configuration assigns domains, owners, and Confidential classification to the four active tables. Tier assignments are present for the two active staging tables; the two audit tables remain un-tiered pending a defined criticality policy. The two reserved empty tables remain unassigned until they contain active data and their ownership and business meaning are established. Observability currently reports data-quality/asset-health coverage for 0 of 6 catalogued tables; this means no tables are covered by configured quality/health checks, not that all six tables are unhealthy.
 
 For the governance procedure and current table-level status, see:
 
